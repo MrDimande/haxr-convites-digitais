@@ -1,356 +1,212 @@
 <!DOCTYPE html>
 <html lang="pt">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#9E472A">
   <title>Confirmar Presença (RSVP) — Fino &amp; Celia</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400;1,600&family=Great+Vibes&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
   <style>
-
     :root {
       --bg: #F6EFE6;
       --paper: #FFFDF9;
       --paper-alt: #FAF3EA;
       --terracotta: #9E472A;
       --terracotta-dark: #7A331C;
-      --terracotta-soft: rgba(158, 71, 42, 0.10);
       --gold: #C29A4E;
-      --gold-light: #DFC389;
-      --sage: #6E7B68;
       --text: #2D211B;
       --muted: #6C584D;
       --border: #E6D5C1;
       --shadow: 0 18px 45px rgba(45, 33, 27, 0.10);
     }
-
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
-
+    * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
-      font-family: 'Plus Jakarta Sans', sans-serif;
-      background:
-        radial-gradient(circle at top left, rgba(194, 154, 78, 0.14), transparent 40%),
-        radial-gradient(circle at bottom right, rgba(158, 71, 42, 0.14), transparent 45%),
-        var(--bg);
-      color: var(--text);
-      min-height: 100vh;
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      padding: 28px 16px 44px;
+      min-height: 100vh; display: flex; align-items: center; justify-content: center;
+      padding: 28px 16px 44px; font-family: 'Plus Jakarta Sans', sans-serif; color: var(--text);
+      background: radial-gradient(circle at top left, rgba(194,154,78,.14), transparent 40%),
+                  radial-gradient(circle at bottom right, rgba(158,71,42,.14), transparent 45%), var(--bg);
     }
-
     .card {
-      position: relative;
-      width: 100%;
-      max-width: 500px;
-      background: var(--paper);
-      border: 1.5px solid var(--gold);
-      border-radius: 22px;
-      padding: 34px 24px 28px;
-      box-shadow: var(--shadow);
-      overflow: hidden;
+      position: relative; width: 100%; max-width: 500px; overflow: hidden;
+      padding: 34px 24px 28px; border: 1.5px solid var(--gold); border-radius: 22px;
+      background: var(--paper); box-shadow: var(--shadow);
     }
-
     .card::before {
-      content: "";
-      position: absolute;
-      inset: 10px;
-      border: 1px solid rgba(194, 154, 78, 0.45);
-      border-radius: 15px;
-      pointer-events: none;
+      content: ""; position: absolute; inset: 10px; border: 1px solid rgba(194,154,78,.45);
+      border-radius: 15px; pointer-events: none;
     }
-
-    .corner-svg {
-      position: absolute;
-      width: 112px;
-      height: 112px;
-      opacity: 0.85;
-      pointer-events: none;
-    }
+    .corner-svg { position: absolute; width: 112px; height: 112px; opacity: .85; pointer-events: none; }
     .corner-tl { top: -6px; left: -6px; }
-    .corner-br { bottom: -6px; right: -6px; transform: rotate(180deg); }
-
-    header {
-      text-align: center;
-      position: relative;
-      z-index: 1;
-      margin-bottom: 20px;
-    }
-
+    .corner-br { right: -6px; bottom: -6px; transform: rotate(180deg); }
+    header { position: relative; z-index: 1; margin-bottom: 20px; text-align: center; }
     .monogram-wrap {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      width: 74px;
-      height: 74px;
-      margin: 0 auto 12px;
-      position: relative;
+      position: relative; display: inline-flex; width: 74px; height: 74px;
+      align-items: center; justify-content: center; margin: 0 auto 12px;
     }
-
-    .monogram-diamond {
-      position: absolute;
-      inset: 8px;
-      border: 1.5px solid var(--gold);
-      transform: rotate(45deg);
-      background: var(--paper-alt);
+    .monogram-diamond, .monogram-diamond-2 {
+      position: absolute; inset: 8px; border: 1.5px solid var(--gold);
+      transform: rotate(45deg); background: var(--paper-alt);
     }
-
-    .monogram-diamond-2 {
-      position: absolute;
-      inset: 8px;
-      border: 1px solid rgba(158, 71, 42, 0.45);
-      transform: rotate(37deg);
-    }
-
+    .monogram-diamond-2 { border: 1px solid rgba(158,71,42,.45); transform: rotate(37deg); }
     .monogram-text {
-      position: relative;
-      font-family: 'Cormorant Garamond', serif;
-      font-size: 1.3rem;
-      font-weight: 700;
-      color: var(--terracotta);
-      letter-spacing: 1px;
+      position: relative; font-family: 'Cormorant Garamond', serif;
+      font-size: 1.3rem; font-weight: 700; letter-spacing: 1px; color: var(--terracotta);
     }
-
     .script-names {
-      font-family: 'Great Vibes', cursive;
-      font-size: 2.55rem;
-      color: var(--terracotta);
-      line-height: 1.1;
-      margin-bottom: 4px;
+      margin-bottom: 4px; font-family: 'Great Vibes', cursive;
+      font-size: 2.55rem; line-height: 1.1; color: var(--terracotta);
     }
-
     .subtitle {
-      font-family: 'Cormorant Garamond', serif;
-      font-size: 1rem;
-      font-weight: 600;
-      letter-spacing: 2px;
-      text-transform: uppercase;
-      color: var(--muted);
+      font-family: 'Cormorant Garamond', serif; font-size: 1rem; font-weight: 600;
+      letter-spacing: 2px; text-transform: uppercase; color: var(--muted);
     }
-
     .section-title {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 10px;
-      font-family: 'Cormorant Garamond', serif;
-      font-size: 1.28rem;
-      font-weight: 700;
-      letter-spacing: 2.2px;
-      text-transform: uppercase;
-      color: var(--terracotta);
-      margin-bottom: 12px;
+      display: flex; align-items: center; justify-content: center; gap: 10px; margin-bottom: 12px;
+      font-family: 'Cormorant Garamond', serif; font-size: 1.28rem; font-weight: 700;
+      letter-spacing: 2.2px; text-transform: uppercase; color: var(--terracotta);
     }
-
-    .section-title::before,
-    .section-title::after {
-      content: "";
-      height: 1px;
-      width: 26px;
-      background: var(--gold);
-    }
-
-    .content {
-      position: relative;
-      z-index: 1;
-    }
-
+    .section-title::before, .section-title::after { content: ""; width: 26px; height: 1px; background: var(--gold); }
+    .content { position: relative; z-index: 1; }
     footer {
-      position: relative;
-      z-index: 1;
-      text-align: center;
-      padding-top: 12px;
-      border-top: 1px solid var(--border);
-      font-size: 0.74rem;
-      letter-spacing: 1px;
-      color: var(--muted);
+      position: relative; z-index: 1; padding-top: 12px; border-top: 1px solid var(--border);
+      text-align: center; font-size: .74rem; letter-spacing: 1px; color: var(--muted);
     }
-
     .rsvp-intro {
-      text-align: center;
-      font-family: 'Cormorant Garamond', serif;
-      font-style: italic;
-      font-size: 1.04rem;
-      color: var(--text);
-      margin-bottom: 16px;
-      line-height: 1.45;
+      margin-bottom: 16px; font-family: 'Cormorant Garamond', serif;
+      font-size: 1.04rem; font-style: italic; line-height: 1.45; text-align: center; color: var(--text);
     }
-
-    .rsvp-form {
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-      margin-bottom: 16px;
-    }
-
+    .rsvp-form { display: flex; flex-direction: column; gap: 12px; margin-bottom: 16px; }
     .field-label {
-      display: block;
-      font-size: 0.75rem;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.9px;
-      color: var(--terracotta);
-      margin-bottom: 5px;
+      display: block; margin-bottom: 5px; font-size: .75rem; font-weight: 700;
+      letter-spacing: .9px; text-transform: uppercase; color: var(--terracotta);
     }
-
-    .field-input, .field-select {
-      width: 100%;
-      padding: 11px 13px;
-      border-radius: 11px;
-      border: 1px solid var(--border);
-      background: var(--paper-alt);
-      font-family: inherit;
-      font-size: 0.9rem;
-      color: var(--text);
-      outline: none;
-      transition: border-color 0.2s ease;
+    .field-input {
+      width: 100%; min-height: 44px; padding: 11px 13px; border: 1px solid var(--border);
+      border-radius: 11px; outline: none; background: var(--paper-alt); font-family: inherit;
+      font-size: .9rem; color: var(--text); transition: border-color .2s, box-shadow .2s;
     }
-
-    .field-input:focus, .field-select:focus {
-      border-color: var(--terracotta);
-    }
-
+    .field-input:focus { border-color: var(--terracotta); box-shadow: 0 0 0 3px rgba(194,154,78,.28); }
+    .field-input:focus-visible, .submit-btn:focus-visible { outline: 3px solid rgba(194,154,78,.55); outline-offset: 3px; }
     .submit-btn {
-      width: 100%;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 9px;
-      background: var(--terracotta);
-      color: #FFFDF9;
-      border: none;
-      border-radius: 12px;
-      padding: 13px 16px;
-      font-family: inherit;
-      font-size: 0.88rem;
-      font-weight: 700;
-      letter-spacing: 0.4px;
-      cursor: pointer;
-      box-shadow: 0 6px 16px rgba(158, 71, 42, 0.22);
-      transition: background 0.2s ease, transform 0.12s ease;
+      width: 100%; min-height: 44px; display: flex; align-items: center; justify-content: center;
+      gap: 9px; padding: 13px 16px; border: none; border-radius: 12px; background: var(--terracotta);
+      box-shadow: 0 6px 16px rgba(158,71,42,.22); font-family: inherit; font-size: .88rem;
+      font-weight: 700; letter-spacing: .4px; color: #FFFDF9; cursor: pointer;
+      transition: background .2s, transform .12s, opacity .2s;
     }
-
-    .submit-btn:hover {
-      background: var(--terracotta-dark);
-    }
-
-    .submit-btn:active {
-      transform: scale(0.98);
-    }
-
+    .submit-btn:hover { background: var(--terracotta-dark); }
+    .submit-btn:active { transform: scale(.98); }
+    .submit-btn:disabled { opacity: .65; cursor: not-allowed; }
+    .form-status { min-height: 20px; margin: -4px 0 8px; font-size: .78rem; text-align: center; color: var(--muted); }
     .info-box {
-      background: var(--paper-alt);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 12px 14px;
-      margin-bottom: 20px;
-      font-size: 0.82rem;
-      color: var(--muted);
-      line-height: 1.5;
-      text-align: center;
+      margin-bottom: 20px; padding: 12px 14px; border: 1px solid var(--border); border-radius: 12px;
+      background: var(--paper-alt); font-size: .82rem; line-height: 1.5; text-align: center; color: var(--muted);
     }
-
-    .info-box strong {
-      color: var(--text);
-    }
+    .info-box strong { color: var(--text); }
+    @media (max-width: 380px) { .card { padding: 28px 18px 24px; } .script-names { font-size: 2.2rem; } }
+    @media (prefers-reduced-motion: reduce) { * { transition: none !important; scroll-behavior: auto !important; } }
   </style>
 </head>
 <body>
   <main class="card">
-    <svg class="corner-svg corner-tl" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <svg class="corner-svg corner-tl" viewBox="0 0 120 120" fill="none" aria-hidden="true">
       <path d="M12 96C26 64 52 34 96 14" stroke="#C29A4E" stroke-width="1.3" stroke-linecap="round"/>
-      <ellipse cx="32" cy="64" rx="5" ry="11" transform="rotate(-35 32 64)" fill="#DFC389" fill-opacity="0.55"/>
-      <ellipse cx="52" cy="44" rx="5" ry="11" transform="rotate(-40 52 44)" fill="#9E472A" fill-opacity="0.35"/>
-      <ellipse cx="73" cy="27" rx="4.5" ry="10" transform="rotate(-45 73 27)" fill="#6E7B68" fill-opacity="0.45"/>
-      <circle cx="24" cy="79" r="3.5" fill="#9E472A" fill-opacity="0.45"/>
-      <circle cx="44" cy="56" r="3" fill="#C29A4E" fill-opacity="0.6"/>
+      <ellipse cx="32" cy="64" rx="5" ry="11" transform="rotate(-35 32 64)" fill="#DFC389" fill-opacity=".55"/>
+      <ellipse cx="52" cy="44" rx="5" ry="11" transform="rotate(-40 52 44)" fill="#9E472A" fill-opacity=".35"/>
+      <ellipse cx="73" cy="27" rx="4.5" ry="10" transform="rotate(-45 73 27)" fill="#6E7B68" fill-opacity=".45"/>
+      <circle cx="24" cy="79" r="3.5" fill="#9E472A" fill-opacity=".45"/>
+      <circle cx="44" cy="56" r="3" fill="#C29A4E" fill-opacity=".6"/>
     </svg>
-    <svg class="corner-svg corner-br" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <svg class="corner-svg corner-br" viewBox="0 0 120 120" fill="none" aria-hidden="true">
       <path d="M12 96C26 64 52 34 96 14" stroke="#C29A4E" stroke-width="1.3" stroke-linecap="round"/>
-      <ellipse cx="32" cy="64" rx="5" ry="11" transform="rotate(-35 32 64)" fill="#DFC389" fill-opacity="0.55"/>
-      <ellipse cx="52" cy="44" rx="5" ry="11" transform="rotate(-40 52 44)" fill="#9E472A" fill-opacity="0.35"/>
-      <ellipse cx="73" cy="27" rx="4.5" ry="10" transform="rotate(-45 73 27)" fill="#6E7B68" fill-opacity="0.45"/>
-      <circle cx="24" cy="79" r="3.5" fill="#9E472A" fill-opacity="0.45"/>
-      <circle cx="44" cy="56" r="3" fill="#C29A4E" fill-opacity="0.6"/>
+      <ellipse cx="32" cy="64" rx="5" ry="11" transform="rotate(-35 32 64)" fill="#DFC389" fill-opacity=".55"/>
+      <ellipse cx="52" cy="44" rx="5" ry="11" transform="rotate(-40 52 44)" fill="#9E472A" fill-opacity=".35"/>
+      <ellipse cx="73" cy="27" rx="4.5" ry="10" transform="rotate(-45 73 27)" fill="#6E7B68" fill-opacity=".45"/>
+      <circle cx="24" cy="79" r="3.5" fill="#9E472A" fill-opacity=".45"/>
+      <circle cx="44" cy="56" r="3" fill="#C29A4E" fill-opacity=".6"/>
     </svg>
     <header>
-      <div class="monogram-wrap">
-        <div class="monogram-diamond"></div>
-        <div class="monogram-diamond-2"></div>
-        <span class="monogram-text">F&amp;C</span>
+      <div class="monogram-wrap" aria-label="Fino e Celia">
+        <div class="monogram-diamond"></div><div class="monogram-diamond-2"></div><span class="monogram-text">F&amp;C</span>
       </div>
       <h1 class="script-names">Fino &amp; Celia</h1>
       <p class="subtitle">05 de Fevereiro de 2027</p>
     </header>
-
     <section class="content">
       <h2 class="section-title">Confirmar Presença</h2>
-      <p class="rsvp-intro">
-        “A sua presença tornará este dia ainda mais especial. Preencha os dados abaixo para enviar a confirmação no WhatsApp.”
-      </p>
-
-      <form class="rsvp-form" onsubmit="sendRSVP(event)">
+      <p class="rsvp-intro">“A sua presença tornará este dia ainda mais especial. Preencha os dados abaixo para enviar a confirmação no WhatsApp.”</p>
+      <form class="rsvp-form" id="rsvpForm" novalidate>
         <div>
           <label class="field-label" for="guestName">Nome do Convidado</label>
-          <input class="field-input" id="guestName" type="text" placeholder="Ex.: Sr./Sra. Nome Apelido" required />
+          <input class="field-input" id="guestName" name="guestName" type="text" placeholder="Ex.: Sr./Sra. Nome Apelido" autocomplete="name" minlength="2" maxlength="80" required>
         </div>
-
         <div>
           <label class="field-label" for="guestCount">Número de Pessoas</label>
-          <select class="field-select" id="guestCount">
-            <option value="1 pessoa">1 pessoa</option>
-            <option value="2 pessoas" selected>2 pessoas</option>
-            <option value="3 pessoas">3 pessoas</option>
-            <option value="4 pessoas">4 pessoas</option>
-          </select>
+          <input class="field-input" id="guestCount" name="guestCount" type="number" value="2" min="1" max="20" inputmode="numeric" required>
         </div>
-
         <div>
           <label class="field-label" for="guestNote">Observação (Opcional)</label>
-          <input class="field-input" id="guestNote" type="text" placeholder="Ex.: Chego às 14h / Restrição alimentar" />
+          <input class="field-input" id="guestNote" name="guestNote" type="text" placeholder="Ex.: Chego às 14h / Restrição alimentar" maxlength="200">
         </div>
-
-        <button class="submit-btn" type="submit">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/>
-            <polyline points="22 4 12 14.01 9 11.01"/>
-          </svg>
+        <button class="submit-btn" id="submitBtn" type="submit">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
           <span>Confirmar via WhatsApp</span>
         </button>
       </form>
-
+      <p class="form-status" id="formStatus" role="status" aria-live="polite"></p>
       <div class="info-box">
-        <strong>Data &amp; Hora:</strong> 05 de Fevereiro de 2027 • 14:00h<br/>
+        <strong>Data &amp; Hora:</strong> 05 de Fevereiro de 2027 • 14:00h<br>
         <strong>Local:</strong> Marracuene na circular • Muro da padaria Zintava (atrás da fábrica de aço)
       </div>
     </section>
-
-    <footer>
-      HAXR • RSVP • Fino &amp; Celia
-    </footer>
+    <footer>HAXR • RSVP • Fino &amp; Celia</footer>
   </main>
-
   <script>
-    function sendRSVP(event) {
-      event.preventDefault();
-      const name = document.getElementById('guestName').value.trim();
-      const count = document.getElementById('guestCount').value;
-      const note = document.getElementById('guestNote').value.trim();
+    const RSVP_CONFIG = { couple: 'Fino & Celia', date: '05/02/2027', phone: '258843300400' };
+    const form = document.getElementById('rsvpForm');
+    const nameInput = document.getElementById('guestName');
+    const countInput = document.getElementById('guestCount');
+    const noteInput = document.getElementById('guestNote');
+    const submitButton = document.getElementById('submitBtn');
+    const submitLabel = submitButton.querySelector('span');
+    const formStatus = document.getElementById('formStatus');
 
-      let message = `Olá, confirmo presença no casamento de Fino & Celia (05/02/2027). Nome: ${name} | Quantidade: ${count}`;
-      if (note) {
-        message += ` | Obs.: ${note}`;
+    form.addEventListener('submit', function (event) {
+      event.preventDefault();
+      const name = nameInput.value.trim().replace(/\s+/g, ' ');
+      const countValue = Number(countInput.value);
+      const note = noteInput.value.trim().replace(/\s+/g, ' ').slice(0, 200);
+
+      if (name.length < 2) {
+        formStatus.textContent = 'Introduza o seu nome.';
+        nameInput.focus();
+        return;
+      }
+      if (!Number.isInteger(countValue) || countValue < 1 || countValue > 20) {
+        formStatus.textContent = 'Introduza um número de pessoas entre 1 e 20.';
+        countInput.focus();
+        return;
       }
 
-      const url = `https://wa.me/258843300400?text=${encodeURIComponent(message)}`;
-      window.open(url, '_blank', 'noopener');
-    }
+      const peopleLabel = `${countValue} pessoa${countValue === 1 ? '' : 's'}`;
+      let message = `Olá, confirmo presença no casamento de ${RSVP_CONFIG.couple} (${RSVP_CONFIG.date}). Nome: ${name} | Quantidade: ${peopleLabel}`;
+      if (note) message += ` | Obs.: ${note}`;
+
+      submitButton.disabled = true;
+      submitLabel.textContent = 'A abrir o WhatsApp…';
+      formStatus.textContent = 'A abrir o WhatsApp…';
+
+      const url = `https://wa.me/${RSVP_CONFIG.phone}?text=${encodeURIComponent(message)}`;
+      window.open(url, '_blank', 'noopener,noreferrer');
+
+      window.setTimeout(() => {
+        submitButton.disabled = false;
+        submitLabel.textContent = 'Confirmar via WhatsApp';
+        formStatus.textContent = 'Confirmação preparada. Conclua o envio no WhatsApp.';
+      }, 1500);
+    });
   </script>
 </body>
 </html>
