@@ -7,23 +7,16 @@
   <meta name="robots" content="noindex,nofollow">
   <meta name="referrer" content="no-referrer">
   <title>Confirmar presença · Célia &amp; Delfino</title>
-  <link rel="icon" type="image/webp" href="../assets/celia-delfino/monograma.webp">
+  <link rel="icon" type="image/png" href="../assets/celia-delfino/monograma-cd.png">
   <link rel="stylesheet" href="../assets/celia-delfino/convite.css">
-  <script defer src="./presenca.js?v=20261216-2"></script>
-  <style>
-    #rsvp .primary { font: 700 1.35rem/1.2 var(--display); }
-    #rsvp .farewell { text-align: center; text-wrap: balance; }
-    #rsvp .farewell p { font: 700 1.31rem/1.18 var(--display); color: var(--rust); }
-    #rsvp .farewell span { display: block; margin-top: .45rem; font-size: .84rem; color: var(--muted); }
-    #rsvp .status { margin: .05rem auto 0; max-width: 40ch; text-wrap: balance; }
-    #rsvp .status:empty { display: none; }
-  </style>
+  <link rel="stylesheet" href="./resposta.css">
+  <script defer src="./presenca.js?v=cd3"></script>
 </head>
 <body>
   <main class="invitation">
     <header class="cover">
       <div class="frame" aria-hidden="true"></div>
-      <img class="crest" src="../assets/celia-delfino/monograma.webp" width="308" height="308" alt="">
+      <img class="crest" src="../assets/celia-delfino/monograma-cd.png" width="315" height="288" alt="">
       <img class="names" src="../assets/celia-delfino/celia-delfino.svg" width="595" height="200" alt="Célia e Delfino">
       <div class="ornament" aria-hidden="true"><i></i></div>
       <time datetime="2027-02-05T14:00:00+02:00">5 de Fevereiro de 2027</time>
@@ -35,45 +28,50 @@
         <a href="../lista-presentes/"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11v10h16V11M2 7h20v4H2zM12 7v14M12 7C11-1 2 1 6 6c1 1 4 1 6 1Zm0 0c1-8 10-6 6-1-1 1-4 1-6 1Z"/></svg>Presentes</a>
       </nav>
       <section>
-        <h1>Confirmar presença</h1>
-        <p class="intro">Podemos contar consigo no dia em que vamos dizer «sim»?</p>
-        <form id="rsvp" action="https://wa.me/258849274325" method="get" hidden>
-          <fieldset>
-            <legend class="sr-only">Resposta ao convite</legend>
-            <div class="choices">
-              <label><input type="radio" name="answer" value="yes" checked>Vou estar presente</label>
-              <label><input type="radio" name="answer" value="no">Não poderei ir</label>
+        <div id="access">
+          <h1>Confirmação de presença</h1>
+          <p id="instructions">Abra a ligação individual do seu convite para confirmar a presença. Se ainda não a recebeu, escreva-nos.</p>
+          <a id="contact" href="https://wa.me/258843300400?text=Ol%C3%A1%2C%20gostaria%20de%20receber%20a%20minha%20liga%C3%A7%C3%A3o%20para%20confirmar%20a%20presen%C3%A7a." rel="noreferrer">Pedir ligação pelo WhatsApp</a>
+          <noscript><p>Active o JavaScript para ver a sua reserva.</p></noscript>
+        </div>
+        <div id="personal" hidden>
+          <p class="eyebrow">Confirmação de presença</p>
+          <h1 id="who"></h1>
+          <p class="intro" id="intro"></p>
+          <form id="rsvp" autocomplete="off">
+            <fieldset>
+              <legend class="sr-only">Resposta ao convite</legend>
+              <div class="choices" id="answers"></div>
+            </fieldset>
+            <fieldset id="extra" hidden>
+              <legend>Quem estará presente?</legend>
+              <div id="people"></div>
+              <div class="field" id="unnamed" hidden>
+                <label for="attendee">Nome de quem estará presente</label>
+                <input type="text" id="attendee" maxlength="70" placeholder="Nome e apelido">
+              </div>
+              <p role="alert" id="warning"></p>
+            </fieldset>
+            <div class="field" id="partner" hidden>
+              <label for="companion"><bdi id="relation"></bdi> <span>(opcional)</span></label>
+              <input id="companion" type="text" maxlength="70" placeholder="Nome e apelido">
             </div>
-          </fieldset>
-          <div class="field">
-            <label for="guest">O seu nome</label>
-            <input type="text" id="guest" required autocomplete="name" maxlength="80" placeholder="Como consta no convite">
-          </div>
-          <div class="party" id="party">
-            <div>
-              <label for="count">Número de pessoas</label>
-              <p id="limit">Até ao limite indicado no convite.</p>
+            <div class="field">
+              <label for="note">Mensagem aos noivos <span>(opcional)</span></label>
+              <textarea id="note" maxlength="300" rows="2" placeholder="Deixe-nos umas palavras para este dia."></textarea>
             </div>
-            <div class="stepper">
-              <button type="button" id="minus" aria-label="Diminuir número de pessoas">−</button>
-              <input type="number" id="count" min="1" max="20" step="1" value="1" required inputmode="numeric" aria-describedby="limit">
-              <button type="button" id="plus" aria-label="Aumentar número de pessoas">+</button>
-            </div>
-          </div>
-          <div class="field">
-            <label for="note">Mensagem aos noivos <span>(opcional)</span></label>
-            <textarea rows="2" maxlength="250" id="note" placeholder="Deixe-nos umas palavras para guardarmos deste dia."></textarea>
-          </div>
-          <button type="submit" class="primary" aria-describedby="status">Confirmar presença</button>
-          <div class="farewell">
-            <p id="thanks">Que alegria poder celebrar consigo!</p>
-            <span>Com carinho, Célia &amp; Delfino</span>
-          </div>
-          <p id="status" class="status" role="status">A sua resposta chega até nós quando tocar em «Enviar» no WhatsApp.</p>
-        </form>
-        <p id="fallback">Teremos muito gosto em receber a sua resposta. Escreva-nos com o nome que consta do convite e o número de pessoas que nos vão acompanhar.
-          <a class="primary" href="https://wa.me/258849274325">Confirmar presença</a>
-        </p>
+            <button class="primary" id="submit" type="submit" aria-describedby="help">Confirmar presença</button>
+            <div class="farewell"><p id="thanks"></p><span>Com carinho, Célia &amp; Delfino</span></div>
+            <p id="help">Poderá rever a sua mensagem antes de a enviar.</p>
+          </form>
+        </div>
+        <dialog id="review" aria-labelledby="title">
+          <h2 id="title">A sua mensagem</h2>
+          <p id="message"></p>
+          <small>Para concluir, toque em «Enviar» na conversa do WhatsApp.</small>
+          <a id="send" class="primary" rel="noreferrer">Abrir WhatsApp</a>
+          <button type="button" id="edit">Voltar à resposta</button>
+        </dialog>
         <details>
           <summary><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.7"/></svg>Como chegar</summary>
           <p>Em Marracuene, na Circular, junto ao muro da Padaria Zintava, atrás da fábrica de aço.</p>

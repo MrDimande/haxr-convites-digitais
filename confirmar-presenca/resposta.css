@@ -1,0 +1,41 @@
+.leaf{padding:28px clamp(32px,4.6vw,65px) 22px}
+section{padding:24px 0 18px}
+.eyebrow{font:400 11px/1.4 var(--body);letter-spacing:.19em;text-transform:uppercase;color:var(--rust);text-align:center;margin-bottom:10px}
+h1{font-size:clamp(2rem,3.4vw,2.8rem);letter-spacing:-.03em}
+.intro{margin:.45rem auto 1.2rem;text-wrap:balance}
+form{gap:15px}
+.choices{display:grid;gap:7px}
+.choices label{justify-content:start;padding:12px 16px;gap:13px;min-height:46px;font-size:15px;border-radius:5px}
+.choices input{width:17px;height:17px}
+input::placeholder,textarea::placeholder{color:#856f63;font-size:.88rem}
+textarea{min-height:56px}
+.primary{font:700 1.36rem/1.1 var(--display);min-height:52px;width:100%}
+.farewell{color:var(--rust);font:700 1.33rem/1.2 var(--display);text-align:center;text-wrap:balance}
+.farewell span{font:400 .83rem/1.45 var(--body);color:var(--muted);display:block;margin-top:5px}
+#extra legend{font-size:.9rem;margin:0 0 5px}
+#people{display:flex;gap:10px;flex-wrap:wrap}
+#people label{display:flex;align-items:center;gap:6px;font-size:14px;min-height:42px}
+#people input{width:17px;height:17px;margin:0;accent-color:var(--rust)}
+#warning{color:var(--rust);font-size:.85rem}
+
+#access { text-align:center; margin:auto; }
+#access h1, #access p { margin-bottom:1.1rem; }
+#access a { min-height:44px; display:inline-flex; align-items:center; }
+#note { resize:vertical; }
+#help { text-align:center; color:var(--muted); font-size:.79rem; text-wrap:balance; }
+#review { max-height:90vh; max-height:90dvh; max-width:min(92%,28rem); background:var(--paper); color:var(--ink); border:1px solid var(--line); border-radius:7px; padding:1.5rem }
+#review::backdrop { background:rgba(46,20,9,.65) }
+#review h2 { font-size:1.9rem; text-align:center; color:var(--rust) }
+#message { white-space:pre-wrap; overflow-wrap:anywhere; margin:1rem 0; padding:1rem 0; border-block:1px solid var(--line); font-size:.93rem }
+#edit { width:100%; min-height:44px; color:var(--rust); margin-top:.5rem; font-size:.9rem }
+#review small {display:block; text-align:center; margin:.65rem 0; color:var(--muted)}
+#extra input { accent-color:var(--rust); }
+#extra .field { margin-top: .4rem; }
+#who { overflow-wrap:anywhere }
+@media(max-width:760px){
+ .leaf{padding:6px clamp(17px,6vw,34px) 18px}
+ .cover{padding:9px 0 18px}
+ .crest{width:15%}.names{width:49%}
+ .choices label{font-size:14px}
+ form{gap:11px}textarea{min-height:48px;height:52px}
+}
