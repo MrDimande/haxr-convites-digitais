@@ -9,7 +9,15 @@
   <title>Confirmar presença · Célia &amp; Delfino</title>
   <link rel="icon" type="image/webp" href="../assets/celia-delfino/monograma.webp">
   <link rel="stylesheet" href="../assets/celia-delfino/convite.css">
-  <script defer src="./presenca.js"></script>
+  <script defer src="./presenca.js?v=20261216-2"></script>
+  <style>
+    #rsvp .primary { font: 700 1.35rem/1.2 var(--display); }
+    #rsvp .farewell { text-align: center; text-wrap: balance; }
+    #rsvp .farewell p { font: 700 1.31rem/1.18 var(--display); color: var(--rust); }
+    #rsvp .farewell span { display: block; margin-top: .45rem; font-size: .84rem; color: var(--muted); }
+    #rsvp .status { margin: .05rem auto 0; max-width: 40ch; text-wrap: balance; }
+    #rsvp .status:empty { display: none; }
+  </style>
 </head>
 <body>
   <main class="invitation">
@@ -28,7 +36,7 @@
       </nav>
       <section>
         <h1>Confirmar presença</h1>
-        <p class="intro">Contamos consigo para celebrar o nosso casamento?</p>
+        <p class="intro">Podemos contar consigo no dia em que vamos dizer «sim»?</p>
         <form id="rsvp" action="https://wa.me/258849274325" method="get" hidden>
           <fieldset>
             <legend class="sr-only">Resposta ao convite</legend>
@@ -54,13 +62,17 @@
           </div>
           <div class="field">
             <label for="note">Mensagem aos noivos <span>(opcional)</span></label>
-            <textarea rows="2" maxlength="250" id="note" placeholder="Escreva aqui a sua mensagem"></textarea>
+            <textarea rows="2" maxlength="250" id="note" placeholder="Deixe-nos umas palavras para guardarmos deste dia."></textarea>
           </div>
-          <button type="submit" class="primary"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round"><path d="m3 21 1.3-4.8a9.3 9.3 0 1 1 3.6 3.6L3 21Z"/><path fill="currentColor" stroke="none" d="M8 7c.3-.3.7-.3 1-.3.4 0 .6 0 .8.5l1 2.3c.1.4-.2.8-.9 1.5-.2.2-.1.4 0 .6.8 1.4 1.9 2.3 3.1 2.9.3.2.5.2.7-.1l.9-1.1c.2-.3.4-.3.8-.2l2.1 1c.4.2.4.4.3.8-.2 1.6-1.8 2.3-3.3 2-3.1-.7-5.5-2.9-7-5.7C6.8 9.9 6.8 8.1 8 7Z"/></svg>Continuar no WhatsApp</button>
-          <p id="status" class="status" role="status">Para concluir, envie a mensagem para <bdi>+258 84 927 4325</bdi>.</p>
+          <button type="submit" class="primary" aria-describedby="status">Confirmar presença</button>
+          <div class="farewell">
+            <p id="thanks">Que alegria poder celebrar consigo!</p>
+            <span>Com carinho, Célia &amp; Delfino</span>
+          </div>
+          <p id="status" class="status" role="status">A sua resposta chega até nós quando tocar em «Enviar» no WhatsApp.</p>
         </form>
-        <p id="fallback">Indique o seu nome e o número de pessoas por WhatsApp.
-          <a class="primary" href="https://wa.me/258849274325">+258 84 927 4325</a>
+        <p id="fallback">Teremos muito gosto em receber a sua resposta. Escreva-nos com o nome que consta do convite e o número de pessoas que nos vão acompanhar.
+          <a class="primary" href="https://wa.me/258849274325">Confirmar presença</a>
         </p>
         <details>
           <summary><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.7"/></svg>Como chegar</summary>
