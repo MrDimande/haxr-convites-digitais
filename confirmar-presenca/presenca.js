@@ -20,12 +20,15 @@ async function verify(fragment) {
   const match = /^#cd\.([A-Za-z0-9_-]{16,512})\.([A-Za-z0-9_-]{85}[AQgw])$/.exec(fragment);
   if (!match) throw Error('Ligação inválida');
   const data = bytes(match[1]);
-  const key = await crypto.subtle.importKey('raw', bytes(verifyKey),
+  // Uma reserva reemitida só aceita a chave da versão actual.
+  const payload = JSON.parse(new TextDecoder().decode(data));
+  const publicKey = payload[0] === '97D715D8' ? 'BI-JAzaqNL2al0SiwYLNLi9REG1dMyRIdoFZV4bjugpjPOWti5zRzaoCinhOO6i1JumaJGkfRLuXPXALvC5bH1Q' : verifyKey;
+  const key = await crypto.subtle.importKey('raw', bytes(publicKey),
     { name: 'ECDSA', namedCurve: 'P-256' }, false, ['verify']);
   const valid = await crypto.subtle.verify(
     { name: 'ECDSA', hash: 'SHA-256' }, key, bytes(match[2]), data);
   if (!valid) throw Error('Assinatura inválida');
-  const [ref, name, seats] = JSON.parse(new TextDecoder().decode(data));
+  const [ref, name, seats] = payload;
   if (!/^[A-F0-9]{8}$/.test(ref) || typeof name !== 'string' || !name.trim() ||
       ![1, 2, 3].includes(seats)) throw Error('Reserva inválida');
   const members = seats === 1 ? [name] : name.split(/, | e /);
@@ -202,3 +205,4 @@ window.addEventListener('pageshow', event => {
   if (event.persisted && active?.fragment !== location.hash) loadInvitation();
 });
 loadInvitation();
+
