@@ -23,7 +23,8 @@ async function verify(fragment) {
   // Uma reserva reemitida só aceita a chave da versão actual.
   const payload = JSON.parse(new TextDecoder().decode(data));
   const publicKey = payload[0] === '97D715D8' ? 'BI-JAzaqNL2al0SiwYLNLi9REG1dMyRIdoFZV4bjugpjPOWti5zRzaoCinhOO6i1JumaJGkfRLuXPXALvC5bH1Q' :
-    payload[0] === '7DA01B58' ? 'BMELn_dOSNyIWnK_Lbh3tjLiCi9h6p82rlmT_dvTPJ5GCvETX0BMwpZH-C3YMegzwur-1TIyClpeO34RlcDvMuE' : verifyKey;
+    payload[0] === '7DA01B58' ? 'BMELn_dOSNyIWnK_Lbh3tjLiCi9h6p82rlmT_dvTPJ5GCvETX0BMwpZH-C3YMegzwur-1TIyClpeO34RlcDvMuE' :
+    ["B4476BB0", "D9753BD3", "80FDF6F8", "F1AF3D53", "70E9A102"].includes(payload[0]) ? 'BISSvZgetKrdoJ_Zp7A775yXOp2HNqCoIqJTs4RMRwTytu2IA1mrHAVzUobSU3-HHzqWbhJ3Y8HsKMpQFB0ovkw' : verifyKey;
   const key = await crypto.subtle.importKey('raw', bytes(publicKey),
     { name: 'ECDSA', namedCurve: 'P-256' }, false, ['verify']);
   const valid = await crypto.subtle.verify(
