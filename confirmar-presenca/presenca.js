@@ -24,7 +24,8 @@ async function verify(fragment) {
   const payload = JSON.parse(new TextDecoder().decode(data));
   const publicKey = payload[0] === '97D715D8' ? 'BI-JAzaqNL2al0SiwYLNLi9REG1dMyRIdoFZV4bjugpjPOWti5zRzaoCinhOO6i1JumaJGkfRLuXPXALvC5bH1Q' :
     payload[0] === '7DA01B58' ? 'BMELn_dOSNyIWnK_Lbh3tjLiCi9h6p82rlmT_dvTPJ5GCvETX0BMwpZH-C3YMegzwur-1TIyClpeO34RlcDvMuE' :
-    ["B4476BB0", "D9753BD3", "80FDF6F8", "F1AF3D53", "70E9A102"].includes(payload[0]) ? 'BISSvZgetKrdoJ_Zp7A775yXOp2HNqCoIqJTs4RMRwTytu2IA1mrHAVzUobSU3-HHzqWbhJ3Y8HsKMpQFB0ovkw' : verifyKey;
+    ["B4476BB0", "D9753BD3", "80FDF6F8", "F1AF3D53", "70E9A102"].includes(payload[0]) ? 'BISSvZgetKrdoJ_Zp7A775yXOp2HNqCoIqJTs4RMRwTytu2IA1mrHAVzUobSU3-HHzqWbhJ3Y8HsKMpQFB0ovkw' :
+    ["6D81B813", "B538C726", "8655B5D7", "42EE840E", "B3AFD76F", "6439C9C7", "E8F9665C", "22B0A652", "871328E6"].includes(payload[0]) ? 'BHLicgzeU3LOBCzGB6Hk0Z0k8SgCTifDuOV0eOkj39r4nmUhZ8gOSe1J41Vm944V2BiiU2ITYOHNM84K1jxjEgg' : verifyKey;
   const key = await crypto.subtle.importKey('raw', bytes(publicKey),
     { name: 'ECDSA', namedCurve: 'P-256' }, false, ['verify']);
   const valid = await crypto.subtle.verify(
