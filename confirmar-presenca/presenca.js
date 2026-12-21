@@ -22,7 +22,8 @@ async function verify(fragment) {
   const data = bytes(match[1]);
   // Uma reserva reemitida só aceita a chave da versão actual.
   const payload = JSON.parse(new TextDecoder().decode(data));
-  const publicKey = payload[0] === 'B9EB0B1F' ? 'BJ50glIoWQKrFKk2RXFRFwBoicUsXN0sFEJoDC8sUiZ2YqSY9cxiDx2cYBcsIlwUynG57Gm3381uyjDH5uO33PA' :
+  const publicKey = payload[0] === '8F009A48' ? 'BC_x4uFMO4fjsqKuw2yWv6Vje5Jp8AE9MdOxEGDcVkkz-tXRHxN7veDlntCpLhhd9uStZIgs8uO9H3nyvC1Do6k' :
+    payload[0] === 'B9EB0B1F' ? 'BJ50glIoWQKrFKk2RXFRFwBoicUsXN0sFEJoDC8sUiZ2YqSY9cxiDx2cYBcsIlwUynG57Gm3381uyjDH5uO33PA' :
     payload[0] === '97D715D8' ? 'BI-JAzaqNL2al0SiwYLNLi9REG1dMyRIdoFZV4bjugpjPOWti5zRzaoCinhOO6i1JumaJGkfRLuXPXALvC5bH1Q' :
     payload[0] === '7DA01B58' ? 'BMELn_dOSNyIWnK_Lbh3tjLiCi9h6p82rlmT_dvTPJ5GCvETX0BMwpZH-C3YMegzwur-1TIyClpeO34RlcDvMuE' :
     ["B4476BB0", "D9753BD3", "80FDF6F8", "F1AF3D53", "70E9A102"].includes(payload[0]) ? 'BISSvZgetKrdoJ_Zp7A775yXOp2HNqCoIqJTs4RMRwTytu2IA1mrHAVzUobSU3-HHzqWbhJ3Y8HsKMpQFB0ovkw' :
